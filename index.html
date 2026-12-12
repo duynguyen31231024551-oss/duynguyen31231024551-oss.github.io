@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f5445" />
+  <title>Nguyễn Phúc Duy — Management Trainee &amp; Operations Portfolio</title>
+  <meta name="description" content="Bilingual Management Trainee &amp; Operations Portfolio of Nguyễn Phúc Duy (UEH BBA, GPA 3.6/4.0) — FMCG field execution, Bizagi process simulation, Oracle Crystal Ball risk modeling, and SmartPLS quantitative insights." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nguyễn Phúc Duy — Management Trainee &amp; Operations Portfolio" />
+  <meta property="og:description" content="Data-driven problem solver bridging frontline FMCG field execution with process simulation, financial risk modeling, and quantitative consumer insights." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/avatar-duy.jpg" />
+
+  <!-- Fonts: Playfair Display + Be Vietnam Pro + Inter (Vietnamese support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js 4.4 for Interactive Case Study Dashboards -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient Forest-Sage & Warm Sand Glassmorphism Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- Sticky Floating Pill Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav glass-nav" aria-label="Primary Navigation">
+        <a href="#home" class="brand" aria-label="Nguyễn Phúc Duy Home">
+          <span class="brand-mark">PD</span>
+          <span class="brand-text">
+            <strong>Nguyễn Phúc Duy</strong>
+            <small data-i18n="navSubtitle">Management Trainee &amp; Operations</small>
+          </span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#about" class="nav-link" data-section="about" data-i18n="navAbout">About</a>
+          <a href="#experience" class="nav-link" data-section="experience" data-i18n="navExperience">Experience</a>
+          <a href="#projects" class="nav-link" data-section="projects" data-i18n="navProjects">Case Studies</a>
+          <a href="#skills" class="nav-link" data-section="skills" data-i18n="navSkills">Skills</a>
+        </div>
+
+        <div class="nav-controls">
+          <!-- Bilingual EN/VI Toggle -->
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a href="#contact" class="btn btn-primary btn-sm nav-cta" data-i18n="navContact">Contact</a>
+
+          <!-- Mobile Menu Toggle -->
+          <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div class="mobile-drawer glass" id="mobileDrawer" hidden>
+        <a href="#about" class="mobile-link" data-i18n="navAbout">About</a>
+        <a href="#experience" class="mobile-link" data-i18n="navExperience">Experience</a>
+        <a href="#projects" class="mobile-link" data-i18n="navProjects">Case Studies</a>
+        <a href="#skills" class="mobile-link" data-i18n="navSkills">Skills</a>
+        <a href="#contact" class="mobile-link mobile-link-cta" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="section hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="heroEyebrow">OPEN TO MANAGEMENT TRAINEE &amp; OPERATIONS ROLES · MNC / FMCG</span>
+          </div>
+
+          <p class="hero-greeting" data-i18n="heroGreeting">Hi, I'm Nguyễn Phúc Duy</p>
+
+          <h1 class="hero-title" id="heroTitle">
+            Data-Driven Operations &amp; <em class="accent-italic">Management Trainee</em>
+          </h1>
+
+          <p class="hero-bio" data-i18n="heroBio">
+            4th-year Business Administration student at UEH (GPA 3.6/4.0, Excellent Honors) combining frontline FMCG field sales execution at Yakult Vietnam with rigorous quantitative modeling across Bizagi Simulation, Oracle Crystal Ball, SmartPLS 4, and Power BI.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">Explore Case Studies</a>
+            <a href="assets/Nguyen_Phuc_Duy_CV.pdf" class="btn btn-glass" target="_blank" rel="noopener" download="Nguyen_Phuc_Duy_CV.pdf">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="ctaCV">Download CV (PDF)</span>
+            </a>
+            <a href="#contact" class="btn btn-outline" data-i18n="ctaConnect">Let's Connect</a>
+          </div>
+
+          <div class="hero-tags" id="heroTags"></div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-wrap glass">
+            <div class="portrait-frame">
+              <img src="assets/avatar-duy.jpg" alt="Nguyễn Phúc Duy Portrait" width="420" height="525" loading="eager" />
+              <div class="portrait-badge">
+                <span class="pulse-dot"></span>
+                <span data-i18n="heroPortraitStatus">Open to MT &amp; Operations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Hero Proof KPI Bar -->
+          <div class="stats-bar glass" id="heroStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRUST STRIP ==================== -->
+    <section class="trust" aria-label="Organizations and Case Brands">
+      <div class="container">
+        <p class="trust-label" data-i18n="trustLabel">Field execution, competitions &amp; analytical case experience</p>
+        <div class="trust-pills" id="trustPills"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & EDUCATION ==================== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-intro reveal">
+          <span class="eyebrow" data-i18n="aboutEyebrow">ABOUT</span>
+          <h2 class="section-title" id="aboutTitle">
+            Bridging frontline execution with <em class="accent-italic">quantitative clarity</em>
+          </h2>
+          <p class="section-lead" data-i18n="aboutLead">
+            Team Leader &amp; Quantitative Data Lead turning messy field realities into clear, structured, actionable decisions.
+          </p>
+        </div>
+
+        <div class="about-card glass reveal">
+          <div class="about-body" id="aboutParagraphs"></div>
+          <div class="about-meta" id="aboutMeta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="expEyebrow">CAREER &amp; FIELD EXECUTION</span>
+            <h2 class="section-title" data-i18n="expTitle">Work Experience</h2>
+          </div>
+          <p class="section-sub" data-i18n="expSub">Practical problem solving built on daily frontline accountability and measurable field results.</p>
+        </div>
+
+        <div class="timeline" id="experienceList"></div>
+
+        <div class="exp-toggle-wrap">
+          <button type="button" class="btn btn-glass" id="toggleExperience" aria-expanded="false">
+            <span data-i18n="expShowMore">Show more experience</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASE STUDIES & RESEARCH ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="projEyebrow">SELECTED CASE STUDIES &amp; RESEARCH</span>
+            <h2 class="section-title" data-i18n="projTitle">Data-Backed Projects</h2>
+          </div>
+          <p class="section-sub" data-i18n="projSub">Click any card to zoom into its interactive KPI dashboard, methodology, practical insights, and visual evidence.</p>
+        </div>
+
+        <!-- 4-Track Category Filter Bar -->
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter case studies by domain"></div>
+
+        <!-- 2-Column Responsive Project Grid -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS & CERTIFICATIONS ==================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="skillsEyebrow">EXPERTISE &amp; TOOLKIT</span>
+            <h2 class="section-title" data-i18n="skillsTitle">Technical &amp; Operational Capabilities</h2>
+          </div>
+          <p class="section-sub" data-i18n="skillsSub">End-to-end toolkit spanning frontline sales operations, process simulation, probabilistic risk modeling, and BI dashboards.</p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+
+        <div class="certs-box glass reveal">
+          <div class="certs-head">
+            <span class="eyebrow" data-i18n="certsEyebrow">CERTIFICATIONS &amp; HONORS</span>
+            <h3 data-i18n="certsTitle">Verified Credentials &amp; Awards</h3>
+          </div>
+          <div class="certs-chips" id="certsChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow" data-i18n="contactEyebrow">GET IN TOUCH</span>
+          <h2 class="section-title" id="contactTitle">
+            Ready to drive impact in your <em class="accent-italic">next cohort</em>
+          </h2>
+          <p class="section-lead" data-i18n="contactLead">
+            Open to Management Trainee, Operations, Sales &amp; Distribution, and Supply Chain opportunities across multinational FMCG and enterprise teams.
+          </p>
+
+          <div class="contact-methods">
+            <a class="contact-method glass" href="mailto:Duyphuc093@gmail.com">
+              <span class="cm-icon cm-forest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </span>
+              <span class="cm-text">
+                <strong data-i18n="contactEmailLbl">Email</strong>
+                <span>Duyphuc093@gmail.com</span>
+              </span>
+              <span class="cm-arrow">↗</span>
+            </a>
+
+            <a class="contact-method glass" href="https://www.linkedin.com/in/nguy%E1%BB%85n-ph%C3%BAc-duy-b345901a2/" target="_blank" rel="noopener">
+              <span class="cm-icon cm-forest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </span>
+              <span class="cm-text">
+                <strong>LinkedIn</strong>
+                <span>Nguyễn Phúc Duy · UEH</span>
+              </span>
+              <span class="cm-arrow">↗</span>
+            </a>
+
+            <a class="contact-method contact-zalo glass" href="https://zalo.me/0865636727" target="_blank" rel="noopener">
+              <span class="cm-icon cm-zalo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <span class="cm-text">
+                <strong>Zalo / Phone</strong>
+                <span>0865.636.727</span>
+              </span>
+              <span class="cm-arrow">↗</span>
+            </a>
+
+            <a class="contact-method glass" href="https://github.com/duynguyen31231024551-oss" target="_blank" rel="noopener">
+              <span class="cm-icon cm-forest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              </span>
+              <span class="cm-text">
+                <strong>GitHub Pro</strong>
+                <span>duynguyen31231024551-oss</span>
+              </span>
+              <span class="cm-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass reveal" id="contactForm" novalidate>
+          <h3 data-i18n="formTitle">Send a quick message</h3>
+          <p class="form-sub" data-i18n="formSub">Opens your mail client pre-addressed to Duyphuc093@gmail.com for instant direct reply.</p>
+
+          <div class="field-row">
+            <label class="field">
+              <span data-i18n="formName">Your Name</span>
+              <input type="text" name="name" id="fName" required placeholder="Jane Doe" />
+            </label>
+            <label class="field">
+              <span data-i18n="formEmail">Work Email</span>
+              <input type="email" name="email" id="fEmail" required placeholder="jane@company.com" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span data-i18n="formSubject">Company / Role</span>
+            <input type="text" name="subject" id="fSubject" required placeholder="Management Trainee — Operations" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="formMessage">Message</span>
+            <textarea name="message" id="fMessage" rows="4" required placeholder="Let's connect regarding upcoming MT or Operations opportunities..."></textarea>
+          </label>
+
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="formSubmit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Nguyễn Phúc Duy. <span data-i18n="footerRole">Management Trainee &amp; Operations Portfolio · Ho Chi Minh City, Vietnam.</span></p>
+      <a href="#home" class="back-top" data-i18n="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ==================== SPRING ZOOM-IN / ZOOM-OUT CASE STUDY MODAL ==================== -->
+  <div class="modal-overlay" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog glass-strong" id="modalDialog" tabindex="-1">
+      <div class="modal-header" id="modalHeader">
+        <div class="modal-header-text">
+          <div class="modal-badges">
+            <span class="modal-num" id="modalNum">01</span>
+            <span class="modal-cat-pill" id="modalCat">Operations</span>
+            <span class="modal-year-pill" id="modalYear">2026</span>
+          </div>
+          <h2 class="modal-title" id="modalTitle">Case Title</h2>
+          <p class="modal-role" id="modalRole">Role</p>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-scroll" id="modalScroll">
+        <!-- Executive KPI Cards -->
+        <div class="modal-kpis" id="modalKpis"></div>
+
+        <!-- Interactive Dashboard Panel (Chart.js) -->
+        <div class="modal-dashboard" id="modalDashboard">
+          <div class="modal-dash-head">
+            <div>
+              <span class="dash-eyebrow" data-i18n="modalDashEyebrow">INTERACTIVE KPI DASHBOARD</span>
+              <h3 class="dash-heading" id="modalChartTitle">Dashboard</h3>
+            </div>
+            <span class="dash-pill" id="modalChartBadge">KPI</span>
+          </div>
+          <div class="modal-chart-wrap">
+            <canvas id="modalChartCanvas"></canvas>
+          </div>
+          <p class="modal-chart-note" id="modalChartNote"></p>
+        </div>
+
+        <!-- Natural Executive Narrative (No robotic labels, no quotes) -->
+        <div class="modal-narrative" id="modalNarrative"></div>
+
+        <!-- Tools & Frameworks Strip -->
+        <div class="modal-tools-wrap">
+          <span class="dash-eyebrow" data-i18n="modalToolsLbl">METHODS &amp; TOOLS APPLIED</span>
+          <div class="modal-tools" id="modalTools"></div>
+        </div>
+
+        <!-- Visual Evidence Gallery (Clickable Lightbox) -->
+        <div class="modal-gallery-wrap" id="modalGalleryWrap" hidden>
+          <span class="dash-eyebrow" data-i18n="modalGalleryLbl">VISUAL PROOF · CLICK ANY IMAGE TO ZOOM</span>
+          <div class="modal-gallery" id="modalGallery"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-glass btn-sm" id="modalPrev">
+          ← <span data-i18n="modalPrev">Previous Case</span>
+        </button>
+        <span class="modal-counter" id="modalCounter">1 / 8</span>
+        <button type="button" class="btn btn-primary btn-sm" id="modalNext">
+          <span data-i18n="modalNext">Next Case</span> →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ZOOM-IN / ZOOM-OUT FULLSCREEN IMAGE LIGHTBOX ==================== -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom viewer" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image zoom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
