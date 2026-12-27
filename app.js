@@ -100,7 +100,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("pd_theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B0D10" : "#F5F4EF");
+    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B0D10" : "#F4F6F8");
     if (state.activeProjectId) {
       const proj = DATA.projects.find((p) => p.id === state.activeProjectId);
       if (proj) renderModalChart(proj);
@@ -547,8 +547,8 @@
         },
         tooltip: {
           backgroundColor: isDark ? "#181C23" : "#111315",
-          titleColor: "#F5F4EF",
-          bodyColor: "#D6D3C8",
+          titleColor: "#F4F6F8",
+          bodyColor: "#D2DBE0",
           padding: 10,
           cornerRadius: 2
         }
