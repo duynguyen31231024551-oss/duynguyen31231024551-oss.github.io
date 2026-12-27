@@ -794,7 +794,7 @@ button {
   font-size: 15.5px;
   line-height: 1.62;
   color: var(--ink-secondary);
-  max-width: 46ch;
+  max-width: 550px;
   margin-top: 16px;
   text-wrap: pretty;
 }
@@ -1973,14 +1973,8 @@ button {
   .section-title,
   .section-sub { grid-column: auto; justify-self: start; }
   .about-grid,
-  .contact-grid { grid-template-columns: 1fr; }
-  .section-intro,
-  .about-content,
-  .contact-info,
-  .contact-form { grid-column: auto; }
-  .exp-entry { grid-template-columns: 1fr; gap: 22px; }
-  .exp-aside,
-  .exp-main { grid-column: auto; }
+  .contact-grid { gap: 28px 32px; }
+  .exp-entry { gap: 24px 32px; }
   .project-card.is-featured {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1993,6 +1987,26 @@ button {
     padding-top: 20px;
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 899px) {
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .section-intro,
+  .about-content,
+  .contact-info,
+  .contact-form { grid-column: auto; }
+  .section-intro .section-title,
+  .section-lead,
+  .about-body {
+    max-width: 550px;
+  }
+  .exp-entry { grid-template-columns: 1fr; gap: 22px; }
+  .exp-aside,
+  .exp-main { grid-column: auto; }
+  .exp-narrative {
+    max-width: 530px;
   }
 }
 
