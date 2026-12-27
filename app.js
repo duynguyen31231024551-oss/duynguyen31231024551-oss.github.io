@@ -1,6 +1,6 @@
 /* ==========================================================================
-   NGUYỄN PHÚC DUY — INTERACTIVE PORTFOLIO ENGINE
-   Bilingual EN/VI · Dark/Light · Category Filters · Zoom Modals · Chart.js
+   NGUYỄN PHÚC DUY — SWISS EXECUTIVE PORTFOLIO ENGINE
+   Bilingual EN/VI · Dark/Light · Sliding Filters · GSAP Motion · Chart.js
    ========================================================================== */
 
 (() => {
@@ -18,14 +18,18 @@
     chartInstance: null
   };
 
-  // SVG icons for the 6 Skills cards
-  const SKILL_ICONS = {
-    sales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    ops: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
-    process: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M9 6h6"/><path d="M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/></svg>',
-    finance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>',
-    data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
-    strategy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+  // Uniform SVG Icon Set (1.75 stroke, square caps — zero unicode glyphs)
+  const ICONS = {
+    sales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    ops: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
+    process: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="9" y="15" width="6" height="6"/><path d="M9 6h6"/><path d="M6 9v3h12V9"/><path d="M12 12v3"/></svg>',
+    finance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+    data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>',
+    strategy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    arrowRight: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>',
+    expand: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9" y2="7"/><line x1="2" y1="14" x2="7" y2="9"/></svg>',
+    chart: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="13" x2="3" y2="9"/><line x1="8" y1="13" x2="8" y2="4"/><line x1="13" y1="13" x2="13" y2="7"/></svg>',
+    check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>'
   };
 
   // DOM Cache
@@ -34,6 +38,7 @@
 
   const els = {
     header: $("#siteHeader"),
+    scrollProgress: $("#scrollProgress"),
     themeToggle: $("#themeToggle"),
     navToggle: $("#navToggle"),
     mobileDrawer: $("#mobileDrawer"),
@@ -47,6 +52,7 @@
     expList: $("#experienceList"),
     toggleExp: $("#toggleExperience"),
     filterBar: $("#filterBar"),
+    filterIndicator: $("#filterIndicator"),
     projectsGrid: $("#projectsGrid"),
     skillsGrid: $("#skillsGrid"),
     certsChips: $("#certsChips"),
@@ -56,7 +62,6 @@
     // Modal
     modal: $("#caseModal"),
     modalDialog: $("#modalDialog"),
-    modalHeader: $("#modalHeader"),
     modalNum: $("#modalNum"),
     modalCat: $("#modalCat"),
     modalYear: $("#modalYear"),
@@ -83,6 +88,9 @@
     lightboxClose: $("#lightboxClose")
   };
 
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // =========================================================================
   // THEME & LANGUAGE MANAGEMENT
   // =========================================================================
@@ -92,8 +100,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("pd_theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0b1411" : "#1f5445");
-    // Re-render live Chart.js colors if modal is currently open
+    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B0D10" : "#F5F4EF");
     if (state.activeProjectId) {
       const proj = DATA.projects.find((p) => p.id === state.activeProjectId);
       if (proj) renderModalChart(proj);
@@ -114,7 +121,9 @@
     const t = DATA.ui[lang];
     $$("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
-      if (t[key] !== undefined) node.textContent = t[key];
+      if (t[key] !== undefined) {
+        node.textContent = key === "backToTop" ? t[key].replace(/\s*↑\s*$/, "") : t[key];
+      }
     });
 
     els.heroTitle.innerHTML = t.heroTitleHtml;
@@ -128,7 +137,8 @@
     renderProjects();
     renderSkills();
 
-    // Update form placeholders
+    requestAnimationFrame(() => updateFilterIndicator(true));
+
     if (lang === "vi") {
       $("#fName").placeholder = "Nguyễn Văn A";
       $("#fEmail").placeholder = "hr@company.com";
@@ -141,34 +151,33 @@
       $("#fMessage").placeholder = "Let's connect regarding upcoming MT or Operations opportunities...";
     }
 
-    // Refresh open modal content live if open
     if (state.activeProjectId) {
       populateModal(state.activeProjectId);
     }
   }
 
   // =========================================================================
-  // RENDERERS
+  // RENDERERS (Swiss Architectural Structure)
   // =========================================================================
 
   function renderHeroMeta() {
     const lang = state.lang;
     els.heroTags.innerHTML = DATA.heroTags[lang]
-      .map((tag) => `<span class="hero-tag">${tag}</span>`)
+      .map((tag) => `<span class="cap-item">${tag}</span>`)
       .join("");
 
     els.heroStats.innerHTML = DATA.heroStats
       .map(
         (s) => `
-        <div class="stat-item">
-          <div class="stat-val">${s.val}</div>
+        <div class="ledger-cell">
+          <div class="stat-val" data-raw-val="${s.val}">${s.val}</div>
           <div class="stat-lbl">${s[lang]}</div>
         </div>`
       )
       .join("");
 
     els.trustPills.innerHTML = DATA.trustOrgs
-      .map((org) => `<span class="trust-pill">${org}</span>`)
+      .map((org) => `<span class="trust-item">${org}</span>`)
       .join("");
   }
 
@@ -194,34 +203,29 @@
     const lang = state.lang;
     els.expList.innerHTML = DATA.experience
       .map((item) => {
-        const isCollapsed = item.collapsed && !state.expExpanded;
-        const hiddenAttr = isCollapsed ? "hidden" : "";
-        const collapsedCls = item.collapsed ? (state.expExpanded ? "is-collapsed is-visible" : "is-collapsed") : "";
-        const hasProof = Boolean(item.proof);
-        const proofHtml = hasProof
+        const hiddenAttr = item.collapsed && !state.expExpanded ? "hidden" : "";
+        const proofHtml = item.proof
           ? `
-            <div class="exp-proof-card" data-lightbox-src="${item.proof.src}" data-lightbox-cap="${item.proof.cap[lang]}" role="button" tabindex="0" aria-label="${item.proof.cap[lang]}">
+            <div class="exp-proof" data-lightbox-src="${item.proof.src}" data-lightbox-cap="${item.proof.cap[lang]}" role="button" tabindex="0" aria-label="${item.proof.cap[lang]}">
               <img src="${item.proof.src}" alt="${item.proof.cap[lang]}" loading="lazy" />
               <div class="exp-proof-cap">
                 <span>${item.proof.cap[lang]}</span>
-                <span>⤢</span>
+                ${ICONS.expand}
               </div>
             </div>`
           : "";
 
         return `
-          <article class="exp-card glass ${collapsedCls}" ${hiddenAttr}>
-            <div class="exp-top">
-              <div>
-                <h3 class="exp-company">${item.company}</h3>
-                <div class="exp-role">${item.role[lang]}</div>
-              </div>
+          <article class="exp-entry" ${hiddenAttr}>
+            <div class="exp-aside">
               <span class="exp-period">${item.period}</span>
+              <h3 class="exp-company">${item.company}</h3>
+              <div class="exp-role">${item.role[lang]}</div>
+              <div class="exp-kpis">
+                ${item.metrics[lang].map((m) => `<div class="exp-kpi-item">${m}</div>`).join("")}
+              </div>
             </div>
-            <div class="exp-metrics">
-              ${item.metrics[lang].map((m) => `<span class="kpi-pill">${m}</span>`).join("")}
-            </div>
-            <div class="exp-layout ${hasProof ? "has-proof" : ""}">
+            <div class="exp-main">
               <div class="exp-narrative">
                 ${item.paragraphs[lang].map((p) => `<p>${p}</p>`).join("")}
               </div>
@@ -241,11 +245,28 @@
     els.filterBar.innerHTML = DATA.filters
       .map(
         (f) => `
-        <button type="button" class="filter-pill ${state.filter === f.id ? "is-active" : ""}" data-filter="${f.id}" role="tab" aria-selected="${state.filter === f.id}">
+        <button type="button" class="filter-tab ${state.filter === f.id ? "is-active" : ""}" data-filter="${f.id}" role="tab" aria-selected="${state.filter === f.id}">
           ${f[lang]}
         </button>`
       )
       .join("");
+  }
+
+  function updateFilterIndicator(instant = false) {
+    const active = els.filterBar.querySelector(".filter-tab.is-active");
+    if (!active || !els.filterIndicator) return;
+    if (instant) {
+      els.filterIndicator.style.transition = "none";
+    }
+    const barRect = els.filterBar.getBoundingClientRect();
+    const tabRect = active.getBoundingClientRect();
+    const x = tabRect.left - barRect.left;
+    els.filterIndicator.style.width = `${tabRect.width}px`;
+    els.filterIndicator.style.transform = `translateX(${x}px)`;
+    if (instant) {
+      void els.filterIndicator.offsetWidth;
+      els.filterIndicator.style.transition = "";
+    }
   }
 
   function getFilteredProjects() {
@@ -257,36 +278,72 @@
     const lang = state.lang;
     const t = DATA.ui[lang];
     const list = getFilteredProjects();
+    const hasFeatured = state.filter === "all" && list.length > 0;
+    const hasClosingWide = list.length > 1 && (hasFeatured ? (list.length - 1) % 2 === 1 : list.length % 2 === 1);
 
     els.projectsGrid.innerHTML = list
-      .map(
-        (p) => `
-        <article class="project-card glass reveal is-in" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[lang]}">
-          <div class="project-banner" style="--p:${p.gradient}">
-            <div class="project-banner-top">
-              <span class="project-cat-tag">${p.catLabel[lang]}</span>
-              <span class="project-num">${p.num}</span>
-            </div>
-            <div>
+      .map((p, index) => {
+        const isFeatured = (hasFeatured && index === 0) || (hasClosingWide && index === list.length - 1);
+        if (isFeatured) {
+          return `
+            <article class="project-card is-featured" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[lang]}">
+              <div class="project-lead-col">
+                <div class="project-top-meta">
+                  <span class="project-meta-left">
+                    <span class="project-num">${p.num}</span>
+                    <span>/</span>
+                    <span class="project-cat-label">${p.catLabel[lang]}</span>
+                  </span>
+                  <span class="project-year">${p.year}</span>
+                </div>
+                <h3 class="project-title">${p.title[lang]}</h3>
+                <p class="project-role-sub">${p.role[lang]}</p>
+                <p class="project-summary">${p.summary[lang]}</p>
+                <div class="project-tools">
+                  ${p.tools.slice(0, 5).map((tool) => `<span class="tool-item">${tool}</span>`).join("")}
+                </div>
+              </div>
+              <div class="project-data-col">
+                <div class="project-kpi-list">
+                  ${p.cardKpis[lang].map((k) => `<div class="project-kpi-row">${k}</div>`).join("")}
+                </div>
+                <div class="project-footer">
+                  <span class="inspect-cta">${t.inspectLabel} ${ICONS.arrowRight}</span>
+                  <span class="chart-badge">${ICONS.chart} ${p.chart.badge}</span>
+                </div>
+              </div>
+            </article>`;
+        }
+
+        return `
+          <article class="project-card" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[lang]}">
+            <div class="project-lead-col">
+              <div class="project-top-meta">
+                <span class="project-meta-left">
+                  <span class="project-num">${p.num}</span>
+                  <span>/</span>
+                  <span class="project-cat-label">${p.catLabel[lang]}</span>
+                </span>
+                <span class="project-year">${p.year}</span>
+              </div>
               <h3 class="project-title">${p.title[lang]}</h3>
               <p class="project-role-sub">${p.role[lang]}</p>
+              <p class="project-summary">${p.summary[lang]}</p>
             </div>
-          </div>
-          <div class="project-body">
-            <p class="project-summary">${p.summary[lang]}</p>
-            <div class="project-kpis">
-              ${p.cardKpis[lang].map((k) => `<span class="kpi-pill">${k}</span>`).join("")}
+            <div class="project-data-col">
+              <div class="project-kpi-list">
+                ${p.cardKpis[lang].map((k) => `<div class="project-kpi-row">${k}</div>`).join("")}
+              </div>
+              <div class="project-tools">
+                ${p.tools.slice(0, 4).map((tool) => `<span class="tool-item">${tool}</span>`).join("")}
+              </div>
+              <div class="project-footer">
+                <span class="inspect-cta">${t.inspectLabel} ${ICONS.arrowRight}</span>
+                <span class="chart-badge">${ICONS.chart} ${p.chart.badge}</span>
+              </div>
             </div>
-            <div class="project-tools">
-              ${p.tools.slice(0, 4).map((tool) => `<span class="tool-chip">${tool}</span>`).join("")}
-            </div>
-            <div class="project-footer">
-              <span class="inspect-cta">${t.inspectLabel} <span>→</span></span>
-              <span class="chart-mini-badge">◈ ${p.chart.badge}</span>
-            </div>
-          </div>
-        </article>`
-      )
+          </article>`;
+      })
       .join("");
   }
 
@@ -295,9 +352,11 @@
     els.skillsGrid.innerHTML = DATA.skills
       .map(
         (s) => `
-        <article class="skill-card glass reveal is-in">
-          <div class="skill-icon">${SKILL_ICONS[s.icon] || SKILL_ICONS.data}</div>
-          <h3>${s.title[lang]}</h3>
+        <article class="skill-cell">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true">${ICONS[s.icon] || ICONS.data}</span>
+            <h3>${s.title[lang]}</h3>
+          </div>
           <ul class="skill-list">
             ${s.items[lang].map((i) => `<li>${i}</li>`).join("")}
           </ul>
@@ -306,12 +365,12 @@
       .join("");
 
     els.certsChips.innerHTML = DATA.certs[lang]
-      .map((c) => `<span class="cert-pill">${c}</span>`)
+      .map((c) => `<li class="cert-row">${ICONS.check}<span>${c}</span></li>`)
       .join("");
   }
 
   // =========================================================================
-  // SPRING ZOOM-IN / ZOOM-OUT CASE STUDY MODAL + CHART.JS DASHBOARDS
+  // CASE STUDY MODAL + SWISS CHART.JS DASHBOARDS
   // =========================================================================
 
   function openModal(projectId) {
@@ -341,7 +400,7 @@
       document.body.classList.remove("modal-open");
       state.activeProjectId = null;
       destroyChart();
-    }, 240);
+    }, 200);
   }
 
   function populateModal(projectId) {
@@ -353,7 +412,6 @@
     const p = activeList[idx];
     if (!p) return;
 
-    els.modalHeader.style.setProperty("--modal-gradient", p.gradient);
     els.modalNum.textContent = p.num;
     els.modalCat.textContent = p.catLabel[lang];
     els.modalYear.textContent = p.year;
@@ -375,7 +433,7 @@
       .join("");
 
     els.modalTools.innerHTML = p.tools
-      .map((tool) => `<span class="kpi-pill">${tool}</span>`)
+      .map((tool) => `<span class="modal-tool-tag">${tool}</span>`)
       .join("");
 
     if (p.gallery && p.gallery.length > 0) {
@@ -429,39 +487,39 @@
     if (typeof window.Chart === "undefined") return;
 
     const isDark = state.theme === "dark";
-    const textCol = isDark ? "#e6e8e8" : "#22332c";
-    const gridCol = isDark ? "rgba(255,255,255,0.08)" : "rgba(20,34,29,0.08)";
-    const forest = isDark ? "#3fb38d" : "#1f5445";
-    const forestDeep = isDark ? "#28755c" : "#14382e";
-    const sage = isDark ? "#72cfb0" : "#5c9984";
-    const gold = isDark ? "#d9bb87" : "#c4a574";
-    const coral = isDark ? "#e06c60" : "#b94a3e";
-    const mutedBar = isDark ? "rgba(224,108,96,0.45)" : "rgba(185,74,62,0.35)";
+    const textCol = isDark ? "#C4C9D2" : "#3E444C";
+    const gridCol = isDark ? "rgba(255,255,255,0.08)" : "rgba(17,19,21,0.08)";
+    const emerald = isDark ? "#2EC492" : "#0E4D3B";
+    const navy = isDark ? "#60A5FA" : "#1E3A5F";
+    const ochre = isDark ? "#E2B55A" : "#B8862D";
+    const vermilion = isDark ? "#F05A48" : "#C83222";
+    const mutedRed = isDark ? "rgba(240,90,72,0.45)" : "rgba(200,50,34,0.38)";
+    const slate = isDark ? "#64748B" : "#94A3B8";
 
-    const palette = [forestDeep, forest, "#3c826d", gold, "#d9c094", sage];
+    const palette = [emerald, navy, ochre, vermilion, slate, isDark ? "#94E2C6" : "#3C826D"];
 
     const datasets = cfg.datasets.map((ds) => {
       let bg;
       let border;
       if (ds.colorRole === "palette") {
         bg = palette;
-        border = isDark ? "#111213" : "#ffffff";
+        border = isDark ? "#12151A" : "#FFFFFF";
       } else if (ds.colorBySign) {
-        bg = ds.data.map((v) => (v < 0 ? coral : forest));
+        bg = ds.data.map((v) => (v < 0 ? vermilion : emerald));
         border = bg;
       } else if (ds.highlightTail) {
         const cut = ds.data.length - ds.highlightTail;
-        bg = ds.data.map((_, i) => (i >= cut ? mutedBar : i === cut - 1 ? gold : forest));
-        border = ds.data.map((_, i) => (i >= cut ? coral : i === cut - 1 ? gold : forest));
+        bg = ds.data.map((_, i) => (i >= cut ? mutedRed : i === cut - 1 ? ochre : emerald));
+        border = ds.data.map((_, i) => (i >= cut ? vermilion : i === cut - 1 ? ochre : emerald));
       } else if (ds.colorRole === "gold") {
-        bg = gold;
-        border = gold;
+        bg = ochre;
+        border = ochre;
       } else if (ds.colorRole === "sage") {
-        bg = sage;
-        border = sage;
+        bg = navy;
+        border = navy;
       } else {
-        bg = cfg.type === "radar" ? (isDark ? "rgba(78,179,146,0.28)" : "rgba(31,84,69,0.24)") : forest;
-        border = forest;
+        bg = cfg.type === "radar" ? (isDark ? "rgba(46,196,146,0.22)" : "rgba(14,77,59,0.18)") : emerald;
+        border = emerald;
       }
 
       return {
@@ -469,9 +527,9 @@
         data: ds.data,
         backgroundColor: bg,
         borderColor: border,
-        borderWidth: cfg.type === "doughnut" ? 2 : cfg.type === "radar" ? 2.2 : 1,
-        borderRadius: cfg.type === "bar" ? 6 : 0,
-        pointBackgroundColor: forest
+        borderWidth: cfg.type === "doughnut" ? 2 : cfg.type === "radar" ? 2 : 1,
+        borderRadius: 0,
+        pointBackgroundColor: emerald
       };
     });
 
@@ -480,26 +538,26 @@
       responsive: true,
       maintainAspectRatio: false,
       indexAxis: cfg.indexAxis || "x",
-      animation: { duration: 680, easing: "easeOutQuart" },
+      animation: { duration: prefersReducedMotion() ? 0 : 520, easing: "easeOutQuart" },
       plugins: {
         legend: {
           display: cfg.datasets.length > 1 || cfg.type === "doughnut",
           position: cfg.type === "doughnut" ? "right" : "top",
-          labels: { color: textCol, font: { family: "Be Vietnam Pro", size: 11, weight: "600" }, boxWidth: 12, padding: 12 }
+          labels: { color: textCol, font: { family: "Be Vietnam Pro", size: 11, weight: "500" }, boxWidth: 10, boxHeight: 10, padding: 12 }
         },
         tooltip: {
-          backgroundColor: isDark ? "#142620" : "#14382e",
-          titleColor: "#f4faf7",
-          bodyColor: "#dcebe5",
+          backgroundColor: isDark ? "#181C23" : "#111315",
+          titleColor: "#F5F4EF",
+          bodyColor: "#D6D3C8",
           padding: 10,
-          cornerRadius: 10
+          cornerRadius: 2
         }
       },
       scales: isAxisChart
         ? {
             x: {
               grid: { color: gridCol },
-              ticks: { color: textCol, font: { family: "Be Vietnam Pro", size: 11 } }
+              ticks: { color: textCol, font: { family: "JetBrains Mono", size: 10.5 } }
             },
             y: {
               grid: { color: gridCol },
@@ -511,10 +569,10 @@
             r: {
               min: 0,
               max: 10,
-              ticks: { stepSize: 2, color: textCol, backdropColor: "transparent", font: { size: 10 } },
+              ticks: { stepSize: 2, color: textCol, backdropColor: "transparent", font: { family: "JetBrains Mono", size: 10 } },
               grid: { color: gridCol },
               angleLines: { color: gridCol },
-              pointLabels: { color: textCol, font: { family: "Be Vietnam Pro", size: 11, weight: "600" } }
+              pointLabels: { color: textCol, font: { family: "Be Vietnam Pro", size: 11, weight: "500" } }
             }
           }
         : {}
@@ -529,7 +587,7 @@
   }
 
   // =========================================================================
-  // FULLSCREEN IMAGE LIGHTBOX (ZOOM IN / OUT)
+  // FULLSCREEN IMAGE LIGHTBOX
   // =========================================================================
 
   function openLightbox(src, caption) {
@@ -552,7 +610,123 @@
     setTimeout(() => {
       els.lightbox.hidden = true;
       els.lightbox.classList.remove("is-closing");
-    }, 210);
+    }, 180);
+  }
+
+  // =========================================================================
+  // AUTHORED MOTION CHOREOGRAPHY (GSAP + ScrollTrigger + Progress Rail)
+  // Content stays visible by default when GSAP/JS is absent or reduced-motion.
+  // =========================================================================
+
+  let scrollTicking = false;
+  function updateScrollProgress() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      if (els.scrollProgress) {
+        els.scrollProgress.style.transform = `scaleX(${ratio})`;
+      }
+      scrollTicking = false;
+    });
+  }
+
+  function animateHeroCounters() {
+    const nodes = $$("#heroStats .stat-val");
+    nodes.forEach((node) => {
+      const raw = node.dataset.rawVal || node.textContent.trim();
+      const match = raw.match(/^([+-]?)(\d+(?:\.\d+)?)(.*)$/);
+      if (!match) return;
+      const sign = match[1];
+      const target = parseFloat(match[2]);
+      const suffix = match[3];
+      const decimals = (match[2].split(".")[1] || "").length;
+      const obj = { val: 0 };
+      window.gsap.to(obj, {
+        val: target,
+        duration: 0.9,
+        delay: 0.18,
+        ease: "power3.out",
+        onUpdate: () => {
+          node.textContent = `${sign}${obj.val.toFixed(decimals)}${suffix}`;
+        },
+        onComplete: () => {
+          node.textContent = raw;
+        }
+      });
+    });
+  }
+
+  function animateFilteredCards() {
+    if (typeof window.gsap === "undefined" || prefersReducedMotion()) return;
+    const cards = $$("#projectsGrid .project-card");
+    if (!cards.length) return;
+    window.gsap.fromTo(
+      cards,
+      { opacity: 0, y: 12 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.34,
+        stagger: { each: 0.045, from: "start" },
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      }
+    );
+  }
+
+  function initMotion() {
+    updateScrollProgress();
+    if (typeof window.gsap === "undefined") return;
+
+    const gsap = window.gsap;
+    if (typeof window.ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Hero Dossier Focal Sequence
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".hero-top-rule", { scaleX: 0, duration: 0.65 })
+        .from(
+          [".hero-greeting", ".hero-title", ".hero-bio", ".hero-actions", ".hero-capabilities"],
+          { y: 18, opacity: 0, duration: 0.55, stagger: 0.06, clearProps: "transform,opacity" },
+          "-=0.4"
+        )
+        .from(
+          ".hero-portrait",
+          { clipPath: "inset(0 0 10% 0)", opacity: 0, duration: 0.68, clearProps: "clipPath,opacity" },
+          "-=0.55"
+        );
+
+      animateHeroCounters();
+
+      // Selective ScrollTrigger reveals (restraint — crisp architectural cadence)
+      if (typeof window.ScrollTrigger !== "undefined") {
+        $$(".section-rule").forEach((rule) => {
+          gsap.from(rule, {
+            scaleX: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            scrollTrigger: { trigger: rule, start: "top 90%", once: true }
+          });
+        });
+
+        $$(".scroll-reveal").forEach((block) => {
+          gsap.from(block, {
+            y: 14,
+            opacity: 0,
+            duration: 0.4,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: block, start: "top 95%", once: true }
+          });
+        });
+      }
+    });
   }
 
   // =========================================================================
@@ -560,26 +734,27 @@
   // =========================================================================
 
   function bindEvents() {
-    // Scroll header shrink
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
     window.addEventListener(
-      "scroll",
+      "resize",
       () => {
-        els.header.classList.toggle("is-scrolled", window.scrollY > 14);
+        updateFilterIndicator(true);
+        if (window.innerWidth > 980 && !els.mobileDrawer.hidden) {
+          els.mobileDrawer.hidden = true;
+          els.navToggle.setAttribute("aria-expanded", "false");
+        }
       },
       { passive: true }
     );
 
-    // Language switch
     $$(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    // Theme toggle
     els.themeToggle.addEventListener("click", () => {
       applyTheme(state.theme === "dark" ? "light" : "dark");
     });
 
-    // Mobile drawer
     els.navToggle.addEventListener("click", () => {
       const open = els.mobileDrawer.hidden;
       els.mobileDrawer.hidden = !open;
@@ -592,25 +767,24 @@
       });
     });
 
-    // Progressive Experience expand/collapse
     els.toggleExp.addEventListener("click", () => {
       state.expExpanded = !state.expExpanded;
       renderExperience();
       if (!state.expExpanded) {
-        document.getElementById("experience").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("experience").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       }
     });
 
-    // Category filter click
     els.filterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-pill");
-      if (!btn) return;
+      const btn = e.target.closest(".filter-tab");
+      if (!btn || btn.dataset.filter === state.filter) return;
       state.filter = btn.dataset.filter;
       renderFilters();
       renderProjects();
+      requestAnimationFrame(() => updateFilterIndicator(false));
+      animateFilteredCards();
     });
 
-    // Project card open modal (click or Enter/Space)
     els.projectsGrid.addEventListener("click", (e) => {
       const card = e.target.closest(".project-card");
       if (card) openModal(card.dataset.projectId);
@@ -625,7 +799,6 @@
       }
     });
 
-    // Lightbox trigger delegation (Experience map & Modal galleries)
     document.addEventListener("click", (e) => {
       const trigger = e.target.closest("[data-lightbox-src]");
       if (trigger) {
@@ -643,13 +816,11 @@
       }
     });
 
-    // Modal & Lightbox close controls
     els.modalClose.addEventListener("click", closeModal);
     els.modal.querySelector("[data-close-modal]").addEventListener("click", closeModal);
     els.lightboxClose.addEventListener("click", closeLightbox);
     els.lightbox.querySelector("[data-close-lightbox]").addEventListener("click", closeLightbox);
 
-    // Keyboard shortcuts (Escape, Left/Right inside modal)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!els.lightbox.hidden) return closeLightbox();
@@ -665,7 +836,6 @@
       }
     });
 
-    // Contact form validation + mailto
     els.contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const t = DATA.ui[state.lang];
@@ -694,20 +864,6 @@
       els.contactForm.reset();
     });
 
-    // Scroll Reveal observer
-    const revealObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            revealObs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    $$(".reveal").forEach((el) => revealObs.observe(el));
-
     // Active nav link observer
     const navObs = new IntersectionObserver(
       (entries) => {
@@ -733,4 +889,14 @@
   applyTheme(state.theme);
   applyLanguage(state.lang);
   bindEvents();
+
+  if (document.readyState === "complete") {
+    initMotion();
+    updateFilterIndicator(true);
+  } else {
+    window.addEventListener("load", () => {
+      initMotion();
+      updateFilterIndicator(true);
+    });
+  }
 })();
