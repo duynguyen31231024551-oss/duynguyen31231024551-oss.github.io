@@ -498,6 +498,26 @@ button {
   margin-bottom: 22px;
 }
 
+.hero-bio,
+.about-body p,
+.exp-narrative p,
+.project-summary,
+.modal-narrative p {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+html[lang="en"] .hero-bio,
+html[lang="en"] .about-body p,
+html[lang="en"] .exp-narrative p,
+html[lang="en"] .project-summary,
+html[lang="en"] .modal-narrative p {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
